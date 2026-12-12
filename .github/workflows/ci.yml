@@ -368,6 +368,7 @@ jobs:
     if: (github.ref_type == 'branch' && github.ref_name == 'master') || github.ref_type == 'tag'
     needs:
       - build
+      - it-mock-api-token
       - it-server
       - maven-server
       - docker-server

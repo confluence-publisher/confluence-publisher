@@ -371,15 +371,19 @@ public class AsciidocConfluencePublisherCommandLineClientIntegrationTest {
     }
 
     private static String childPagesFor(String pageId) {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + pageId + "/child/page";
+        return CONFLUENCE_ROOT_URL + (isRestApiV1() ? "/rest/api/content/" + pageId + "/child/page" : "/api/v2/pages/" + pageId + "/direct-children");
     }
 
     private String contentFor(String pageId) {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + pageId + "?expand=body.storage";
+        return CONFLUENCE_ROOT_URL + (isRestApiV1() ? "/rest/api/content/" + pageId + "?expand=body.storage" : "/api/v2/pages/" + pageId + "?body-format=storage");
     }
 
     private String labelsFor(String pageId) {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + pageId + "/label";
+        return CONFLUENCE_ROOT_URL + (isRestApiV1() ? "/rest/api/content/" + pageId + "/label" : "/api/v2/pages/" + pageId + "/labels");
+    }
+
+    private static boolean isRestApiV1() {
+        return "v1".equals(REST_API_VERSION);
     }
 
     private static RequestSpecification givenAuthenticatedAsPublisher() {

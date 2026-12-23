@@ -169,7 +169,7 @@ public class DockerBasedPublishingIntegrationTest {
             // assert
             givenAuthenticatedAsPublisher()
                     .when().get(page(pageIdBy("AlwaysModified")))
-                    .then().body("history.lastUpdated.message", is("Updated Version"));
+                    .then().body(isRestApiV1() ? "history.lastUpdated.message" : "version.message", is("Updated Version"));
         });
     }
 
@@ -423,11 +423,15 @@ public class DockerBasedPublishingIntegrationTest {
     }
 
     private static String page(String pageId) {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + pageId + "?expand=body.view,history.lastUpdated";
+        return CONFLUENCE_ROOT_URL + (isRestApiV1() ? "/rest/api/content/" + pageId + "?expand=body.view,history.lastUpdated" : "/api/v2/pages/" + pageId + "?body-format=view");
     }
 
     private static String childPages() {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + ANCESTOR_ID + "/child/page";
+        return CONFLUENCE_ROOT_URL + (isRestApiV1() ? "/rest/api/content/" + ANCESTOR_ID + "/child/page" : "/api/v2/pages/" + ANCESTOR_ID + "/direct-children");
+    }
+
+    private static boolean isRestApiV1() {
+        return "v1".equals(REST_API_VERSION);
     }
 
     private static String pageIdBy(String title) {

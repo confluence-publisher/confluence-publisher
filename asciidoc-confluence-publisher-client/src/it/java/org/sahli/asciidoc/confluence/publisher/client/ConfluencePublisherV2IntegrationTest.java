@@ -356,19 +356,19 @@ public class ConfluencePublisherV2IntegrationTest {
     }
 
     private static String childPages() {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + ANCESTOR_ID + "/child/page";
+        return CONFLUENCE_ROOT_URL + "/api/v2/pages/" + ANCESTOR_ID + "/direct-children";
     }
 
     private static String attachmentsOf(String contentId) {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + contentId + "/child/attachment";
+        return CONFLUENCE_ROOT_URL + "/api/v2/pages/" + contentId + "/attachments";
     }
 
     private static String attachment(String attachmentId) {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + attachmentId;
+        return CONFLUENCE_ROOT_URL + "/api/v2/attachments/" + attachmentId;
     }
 
     private static String rootPage() {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + ANCESTOR_ID;
+        return CONFLUENCE_ROOT_URL + "/api/v2/pages/" + ANCESTOR_ID;
     }
 
     private static String rootPageAttachments() {
@@ -376,11 +376,7 @@ public class ConfluencePublisherV2IntegrationTest {
     }
 
     private static String pageVersionOf(String contentId) {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + contentId + "?expand=version";
-    }
-
-    private static String propertyValueOf(String contentId, String key) {
-        return CONFLUENCE_ROOT_URL + "/rest/api/content/" + contentId + "/property/" + key;
+        return CONFLUENCE_ROOT_URL + "/api/v2/pages/" + contentId;
     }
 
     private String firstAttachmentId() {

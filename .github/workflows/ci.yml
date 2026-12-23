@@ -32,7 +32,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -46,6 +56,10 @@ jobs:
         env:
           COVERALLS_TOKEN: ${{ secrets.COVERALLS_TOKEN }}
         run: ./mvnw clean install jacoco:report coveralls:report -nsu -B
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   it-mock-api-token:
     name: mock - v2 - integration tests - api token
@@ -64,7 +78,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -80,6 +104,10 @@ jobs:
         run: |
           ./mvnw clean install -DskipTests=true -nsu -B
           ./runWithConfluenceMock.sh ./mvnw -Pintegration-tests failsafe:integration-test failsafe:verify -pl asciidoc-confluence-publisher-client -nsu -B
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   it-server:
     name: server - v1 - integration tests
@@ -101,7 +129,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -119,6 +157,10 @@ jobs:
           ./waitForConfluenceStartup.sh confluence-publisher-it 300
           ./mvnw clean install -DskipTests=true -nsu -B
           ./mvnw -Pintegration-tests failsafe:integration-test failsafe:verify -nsu
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   maven-server:
     name: server - v1 - maven publishing
@@ -140,7 +182,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -158,6 +210,10 @@ jobs:
           ./waitForConfluenceStartup.sh confluence-publisher-it 300
           ./mvnw clean install -DskipTests=true -nsu -B
           ./mvnw -Dusername=$CPI_USERNAME -Dpassword=$CPI_PASSWORD -DrootConfluenceUrl=$CPI_ROOT_URL -DspaceKey=$CPI_SPACE_KEY -DancestorId=$CPI_ANCESTOR_ID -DrestApiVersion=$CPI_REST_API_VERSION -pl asciidoc-confluence-publisher-doc asciidoc-confluence-publisher:publish -nsu
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   docker-server:
     name: server - v1 - docker publishing
@@ -179,7 +235,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -197,6 +263,10 @@ jobs:
           ./waitForConfluenceStartup.sh confluence-publisher-it 300
           ./mvnw clean install -DskipTests=true -nsu -B
           ./publishWithDockerImage.sh
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   it-cloud-api-token:
     name: cloud - v2 - integration tests - api token
@@ -222,7 +292,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -238,6 +318,10 @@ jobs:
         run: |
           ./mvnw clean install -DskipTests=true -nsu -B
           ./mvnw -Pintegration-tests failsafe:integration-test failsafe:verify -nsu
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   it-cloud-scoped-token:
     name: cloud - v2 - integration tests - scoped token
@@ -263,7 +347,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -279,6 +373,10 @@ jobs:
         run: |
           ./mvnw clean install -DskipTests=true -nsu -B
           ./mvnw -Pintegration-tests failsafe:integration-test failsafe:verify -nsu
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   maven-cloud:
     name: cloud - v2 - maven publishing
@@ -304,7 +402,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -320,6 +428,10 @@ jobs:
         run: |
           ./mvnw clean install -DskipTests=true -nsu -B
           ./mvnw -Dusername=$CPI_USERNAME -Dpassword=$CPI_PASSWORD -DrootConfluenceUrl=$CPI_ROOT_URL -DspaceKey=$CPI_SPACE_KEY -DancestorId=$CPI_ANCESTOR_ID -DrestApiVersion=$CPI_REST_API_VERSION -pl asciidoc-confluence-publisher-doc asciidoc-confluence-publisher:publish -nsu
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   docker-cloud:
     name: cloud - v2 - docker publishing
@@ -345,7 +457,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: install prerequisites
         run: sudo apt-get update -y && sudo apt-get install -y graphviz
@@ -361,6 +483,10 @@ jobs:
         run: |
           ./mvnw clean install -DskipTests=true -nsu -B
           ./publishWithDockerImage.sh
+
+      - name: prepare cache
+        if: always()
+        run: rm -rf ~/.m2/repository/org/sahli/asciidoc/confluence/publisher
 
   deploy-maven:
     name: deploy maven artifacts (master / tag)
@@ -392,7 +518,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: set version (tag build only)
         if: github.ref_type == 'tag'
@@ -442,7 +578,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: set version (tag build only)
         if: github.ref_type == 'tag'
@@ -497,7 +643,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '11'
-          cache: maven
+
+      - name: cache maven repository and maven wrapper
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper
+          key: maven-${{ github.job }}-${{ hashFiles('**/pom.xml', '.mvn/wrapper/maven-wrapper.properties') }}
+          restore-keys: |
+            maven-${{ github.job }}-
+            maven-build-
 
       - name: set version (tag build only)
         run: ./mvnw versions:set -DnewVersion=${GITHUB_REF_NAME} -nsu
